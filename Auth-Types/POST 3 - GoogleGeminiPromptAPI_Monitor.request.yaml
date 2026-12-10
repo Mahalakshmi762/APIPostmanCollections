@@ -1,0 +1,64 @@
+$kind: http-request
+url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent
+method: POST
+headers:
+  Content-Type: application/json
+  X-goog-api-key: {{GEMINI_API_KEY}}
+body:
+  type: json
+  content: |-
+    {
+        "contents": [
+          {
+            "parts": [
+              {
+                "text": "Explain how API testing scope in the current job market "
+              }
+            ]
+          }
+        ]
+      }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Retry logic for Google Gemini API 503 (high demand) errors
+      // NOTE: postman.setNextRequest() only works in the Collection Runner,
+      //       not when sending a single request manually.
+
+      const MAX_RETRIES = 3;
+      let retryCount = parseInt(pm.collectionVariables.get("gemini_retry_count") || "0");
+
+      if (pm.response.code === 503) {
+          if (retryCount < MAX_RETRIES) {
+              retryCount++;
+              pm.collectionVariables.set("gemini_retry_count", retryCount);
+              console.log(`[Gemini] 503 – high demand. Retry ${retryCount}/${MAX_RETRIES}…`);
+              postman.setNextRequest(pm.info.requestName); // re-queue this request
+          } else {
+              // Exhausted retries – stop the runner and flag the failure
+              pm.collectionVariables.set("gemini_retry_count", 0);
+              console.log("[Gemini] Max retries reached. Service still unavailable.");
+              pm.test("Gemini API available after retries", function () {
+                  pm.expect.fail("Service returned 503 after " + MAX_RETRIES + " retries. Try again later.");
+              });
+              postman.setNextRequest(null); // halt the runner
+          }
+      } else {
+          // Success path – reset counter and assert response shape
+          pm.collectionVariables.set("gemini_retry_count", 0);
+          pm.test("Status is 200 OK", function () {
+              pm.expect(pm.response.code).to.equal(200);
+          });
+          pm.test("Response contains candidates", function () {
+              const body = pm.response.json();
+              pm.expect(body).to.have.property("candidates");
+              pm.expect(body.candidates).to.be.an("array").that.is.not.empty;
+          });
+      }
+    language: text/javascript
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+order: 4000

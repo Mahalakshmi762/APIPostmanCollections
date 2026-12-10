@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{BaseUrl}}/booking"
+method: GET
+order: 2000

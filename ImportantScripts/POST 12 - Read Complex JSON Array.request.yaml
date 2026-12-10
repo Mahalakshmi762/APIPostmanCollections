@@ -1,0 +1,297 @@
+$kind: http-request
+url: http://httpbin.org/post
+method: POST
+body:
+  type: json
+  content: "[\r
+
+    \  {\r
+
+    \    \"companyId\": 10101,\r
+
+    \    \"regionId\": 36554,\r
+
+    \    \"filters\": [\r
+
+    \      {\r
+
+    \        \"id\": 101,\r
+
+    \        \"name\": \"VENDOR\",\r
+
+    \        \"isAllowed\": false\r
+
+    \      },\r
+
+    \      {\r
+
+    \        \"id\": 102,\r
+
+    \        \"name\": \"COUNTRY\",\r
+
+    \        \"isAllowed\": true\r
+
+    \      },\r
+
+    \      {\r
+
+    \        \"id\": 103,\r
+
+    \        \"name\": \"MANUFACTURER\",\r
+
+    \        \"isAllowed\": false\r
+
+    \      }\r
+
+    \    ]\r
+
+    \  },\r
+
+    \  {\r
+
+    \    \"companyId\": 10102,\r
+
+    \    \"regionId\": 36555,\r
+
+    \    \"filters\": [\r
+
+    \      {\r
+
+    \        \"id\": 101,\r
+
+    \        \"name\": \"VENDOR\",\r
+
+    \        \"isAllowed\": false\r
+
+    \      },\r
+
+    \      {\r
+
+    \        \"id\": 102,\r
+
+    \        \"name\": \"COUNTRY\",\r
+
+    \        \"isAllowed\": true\r
+
+    \      },\r
+
+    \      {\r
+
+    \        \"id\": 103,\r
+
+    \        \"name\": \"MANUFACTURER\",\r
+
+    \        \"isAllowed\": false\r
+
+    \      }\r
+
+    \    ]\r
+
+    \  },\r
+
+    \  {\r
+
+    \    \"companyId\": 10103,\r
+
+    \    \"regionId\": 36556,\r
+
+    \    \"filters\": [\r
+
+    \      {\r
+
+    \        \"id\": 104,\r
+
+    \        \"name\": \"CATEGORY\",\r
+
+    \        \"isAllowed\": true\r
+
+    \      },\r
+
+    \      {\r
+
+    \        \"id\": 105,\r
+
+    \        \"name\": \"BRAND\",\r
+
+    \        \"isAllowed\": false\r
+
+    \      },\r
+
+    \      {\r
+
+    \        \"id\": 106,\r
+
+    \        \"name\": \"TYPE\",\r
+
+    \        \"isAllowed\": true\r
+
+    \      }\r
+
+    \    ]\r
+
+    \  },\r
+
+    \  {\r
+
+    \    \"companyId\": 10104,\r
+
+    \    \"regionId\": 36557,\r
+
+    \    \"filters\": [\r
+
+    \      {\r
+
+    \        \"id\": 107,\r
+
+    \        \"name\": \"PRICE\",\r
+
+    \        \"isAllowed\": true\r
+
+    \      },\r
+
+    \      {\r
+
+    \        \"id\": 108,\r
+
+    \        \"name\": \"RATING\",\r
+
+    \        \"isAllowed\": false\r
+
+    \      },\r
+
+    \      {\r
+
+    \        \"id\": 109,\r
+
+    \        \"name\": \"AVAILABILITY\",\r
+
+    \        \"isAllowed\": true\r
+
+    \      }\r
+
+    \    ]\r
+
+    \  },\r
+
+    \  {\r
+
+    \    \"companyId\": 10105,\r
+
+    \    \"regionId\": 36558,\r
+
+    \    \"filters\": [\r
+
+    \      {\r
+
+    \        \"id\": 110,\r
+
+    \        \"name\": \"DISCOUNT\",\r
+
+    \        \"isAllowed\": true\r
+
+    \      },\r
+
+    \      {\r
+
+    \        \"id\": 111,\r
+
+    \        \"name\": \"PROMOTION\",\r
+
+    \        \"isAllowed\": false\r
+
+    \      },\r
+
+    \      {\r
+
+    \        \"id\": 112,\r
+
+    \        \"name\": \"NEW_ARRIVAL\",\r
+
+    \        \"isAllowed\": true\r
+
+    \      }\r
+
+    \    ]\r
+
+    \  }\r
+
+    ]"
+scripts:
+  - type: afterResponse
+    code: "let resdata = pm.response.json().json;\r
+
+      console.log(resdata); //array\r
+
+      \r
+
+      let FilterData = []; //empty array\r
+
+      \r
+
+      resdata.forEach(Company => {\r
+
+      \    Company.filters.forEach(filter =>{\r
+
+      \        FilterData.push(filter);\r
+
+      \        });\r
+
+      \r
+
+      \    });\r
+
+      \r
+
+      \    console.log(FilterData);\r
+
+      \    console.log(FilterData.length);\r
+
+      \r
+
+      \    let countrydata = FilterData.filter(e => e.name ==='COUNTRY');\r
+
+      \    console.log(countrydata);\r
+
+      \    console.log(countrydata.length);\r
+
+      \r
+
+      \    pm.test('check the country data ',function(){\r
+
+      \r
+
+      \    countrydata.forEach(e =>{\r
+
+      \        pm.expect(e).to.be.exist;\r
+
+      \        pm.expect(e.isAllowed).to.be.true;\r
+
+      \        pm.expect(e.id).to.be.eql(102);\r
+
+      \        pm.expect(e.name).to.be.eql('COUNTRY');\r
+
+      \r
+
+      \    })\r
+
+      \    \r
+
+      \r
+
+      })\r
+
+      \r
+
+      \r
+
+      \r
+
+      \r
+
+      \    \r
+
+      \r
+
+      \r\n"
+    language: text/javascript
+order: 11000

@@ -1,0 +1,11 @@
+$kind: http-request
+url: https://postman-echo.com/post
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: File
+      src:
+        - /C:/Users/marri/OneDrive/Documents/July2025Batch/Data/Resume.docx
+order: 1000

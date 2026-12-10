@@ -1,0 +1,116 @@
+$kind: http-request
+url: https://gorest.co.in/public/v2/users
+method: GET
+headers:
+  Authorization: "{{bearer_token_1br6}}"
+scripts:
+  - type: afterResponse
+    code: "let schema ={\r
+
+      \  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r
+
+      \  \"title\": \"Generated schema for Root\",\r
+
+      \  \"type\": \"array\",\r
+
+      \  \"items\": {\r
+
+      \    \"type\": \"object\",\r
+
+      \    \"properties\": {\r
+
+      \      \"id\": {\r
+
+      \        \"type\": \"number\"\r
+
+      \      },\r
+
+      \      \"name\": {\r
+
+      \        \"type\": \"string\"\r
+
+      \      },\r
+
+      \      \"email\": {\r
+
+      \        \"type\": \"string\"\r
+
+      \      },\r
+
+      \      \"gender\": {\r
+
+      \        \"type\": \"string\"\r
+
+      \      },\r
+
+      \      \"status\": {\r
+
+      \        \"type\": \"string\"\r
+
+      \      }\r
+
+      \    },\r
+
+      \    \"required\": [\r
+
+      \      \"id\",\r
+
+      \      \"name\",\r
+
+      \      \"email\",\r
+
+      \      \"gender\",\r
+
+      \      \"status\"\r
+
+      \    ]\r
+
+      \  }\r
+
+      };\r
+
+      \r
+
+      // 1. Using Postman schema Validation\r
+
+      \r
+
+      pm.test('check user api schema',function(){\r
+
+      \    pm.response.to.have.jsonSchema(schema);\r
+
+      });\r
+
+      \r
+
+      /// 2. Using AJV ( 3rd party lib) api :\r
+
+      \r
+
+      let Ajv = require('ajv');\r
+
+      let ajv = new Ajv();\r
+
+      let response = pm.response.json();\r
+
+      pm.test('check user api schema using AJV',function(){\r
+
+      \    pm.expect(ajv.validate(schema,response)).to.be.true;\r
+
+      });\r
+
+      \r
+
+      \r
+
+      \r
+
+      \r
+
+      \r
+
+      \r
+
+      \r\n"
+    language: text/javascript
+order: 1000

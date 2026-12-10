@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://thinking-tester-contact-list.herokuapp.com/contacts
+method: POST
+headers:
+  Authorization: "{{bearer_token_0rs5}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"firstName\": \"Rahul\",\r
+
+    \    \"lastName\": \"M\"\r
+
+    }"
+order: 1000

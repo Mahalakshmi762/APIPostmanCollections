@@ -1,0 +1,38 @@
+$kind: http-request
+url: https://gorest.co.in/public/v2/users
+method: GET
+scripts:
+  - type: beforeRequest
+    code: "// Single header --> key-Value pairs\r
+
+      \r
+
+      // pm.request.headers.add({\r
+
+      //     key :'x-maha',\r
+
+      //     value:'MahaAPITesting'\r
+
+      // })\r
+
+      \r
+
+      //Multiple Headers \r
+
+      \r
+
+      //let multipleHeaders =[{key:'Authorization', value: pm.environment.get('token')},{key:'Content-Type', value:'application/json'}]\r
+
+      \r
+
+      let multipleHeaders =[{key:'x-chrome',value:'135.0'},{key:'x-firefox',value:'130.0'},{key:'edge',value:'134.0'}];\r
+
+      \r
+
+      multipleHeaders.forEach(ele => pm.request.headers.add(ele));\r
+
+      \r
+
+      \r\n"
+    language: text/javascript
+order: 1000

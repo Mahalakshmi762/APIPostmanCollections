@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{BaseUrl}}/auth"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "username" : "{{username}}",
+        "password" : "{{password}}"
+    }
+scripts:
+  - type: afterResponse
+    code: "let jsonresponse = pm.response.json();\r
+
+      let TokenID = jsonresponse.token;\r
+
+      \r
+
+      pm.variables.set('token',TokenID);\r\n"
+    language: text/javascript
+order: 1000

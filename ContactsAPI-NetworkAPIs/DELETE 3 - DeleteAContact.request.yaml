@@ -1,0 +1,14 @@
+$kind: http-request
+url: https://thinking-tester-contact-list.herokuapp.com/contacts/{{USER_ID}}
+method: DELETE
+headers:
+  Authorization: Bearer {{LoginTokenID}}
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code for the DELETE call is 201\",function(){\r
+
+      \    pm.response.to.have.status(204);\r
+
+      })"
+    language: text/javascript
+order: 6000

@@ -1,0 +1,15 @@
+$kind: http-request
+description: create a product
+url: "{{url}}/products"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "name": "macbook",
+        "price": "80000",
+        "category": "laptop",
+        "seller": "NAL"
+    }
+examples: ./.resources/products.resources/examples
+order: 3000

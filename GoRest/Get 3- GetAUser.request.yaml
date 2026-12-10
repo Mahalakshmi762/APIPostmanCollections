@@ -1,0 +1,118 @@
+$kind: http-request
+url: "{{baseUrl}}/{{pathurl}}/users/{{UserId}}"
+method: GET
+headers:
+  Authorization: Bearer {{tokenid}}
+scripts:
+  - type: afterResponse
+    code: "let schema = {\r
+
+      \  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r
+
+      \  \"title\": \"Generated schema for Root\",\r
+
+      \  \"type\": \"object\",\r
+
+      \  \"properties\": {\r
+
+      \    \"id\": {\r
+
+      \          \"type\": \"number\"\r
+
+      \    },\r
+
+      \    \"name\": {\r
+
+      \      \"type\": \"string\"\r
+
+      \    },\r
+
+      \    \"email\": {\r
+
+      \      \"type\": \"string\"\r
+
+      \    },\r
+
+      \    \"gender\": {\r
+
+      \      \"type\": \"string\"\r
+
+      \    },\r
+
+      \    \"status\": {\r
+
+      \      \"type\": \"string\"\r
+
+      \    }\r
+
+      \  },\r
+
+      \  \"required\": [\r
+
+      \    \"id\",\r
+
+      \    \"name\",\r
+
+      \    \"email\",\r
+
+      \    \"gender\",\r
+
+      \    \"status\",\r
+
+      \  ]\r
+
+      }\r
+
+      \r
+
+      pm.test('check the gorest api schema',function()\r
+
+      {\r
+
+      \    pm.response.to.have.jsonSchema(schema);\r
+
+      })\r
+
+      \r
+
+      pm.test(\"Status code for the PUT call is 200\",function(){\r
+
+      \    pm.response.to.have.status(200);\r
+
+      })\r
+
+      \r
+
+      let response = pm.response.json();\r
+
+      console.log(\"The value of id from response is \"+response.id);\r
+
+      \r
+
+      //that ensures the API is returning the correct record.\r
+
+      pm.test(\"Response ID matches the ID in the URL\", function () {\r
+
+      \    //let jsonData = pm.response.json();\r
+
+      \    // This automatically gets the ID from your current request URL\r
+
+      \    let urlId = parseInt(pm.request.url.path.slice(-1)); \r
+
+      \    pm.expect(response.id).to.eql(urlId);\r
+
+      });\r
+
+      \r
+
+      // Why is this useful?\r
+
+      // This test is a \"sanity check.\" It prevents a common bug where an API might accidentally return a random record or \"User A's\" data when you specifically asked for \"User B.\"\r
+
+      \r
+
+      \r
+
+      \r\n"
+    language: text/javascript
+order: 5000

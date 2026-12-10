@@ -1,0 +1,10 @@
+$kind: http-request
+url: https://gorest.co.in/public/v2/users
+method: GET
+headers:
+  x-MahaTesting: AddedinHeader
+scripts:
+  - type: beforeRequest
+    code: pm.request.headers.remove('x-MahaTesting')
+    language: text/javascript
+order: 2000

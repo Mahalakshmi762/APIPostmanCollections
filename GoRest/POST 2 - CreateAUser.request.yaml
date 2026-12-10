@@ -1,0 +1,109 @@
+$kind: http-request
+url: https://gorest.co.in/{{pathurl}}/users
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{tokenid}}
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"{{$randomEmail}}\",\r
+
+    \    \"gender\": \"male\",\r
+
+    \    \"email\": \"{{$randomEmail}}\",\r
+
+    \    \"status\": \"active\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "let schema ={\r
+
+      \  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r
+
+      \  \"title\": \"Generated schema for Root\",\r
+
+      \  \"type\": \"object\",\r
+
+      \  \"properties\": {\r
+
+      \    \"name\": {\r
+
+      \      \"type\": \"string\"\r
+
+      \    },\r
+
+      \    \"gender\": {\r
+
+      \      \"type\": \"string\",\r
+
+      \      \"enum\": [\"male\", \"female\"] \r
+
+      \    },\r
+
+      \    \"email\": {\r
+
+      \      \"type\": \"string\",\r
+
+      \      \"pattern\": \"^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$\" \r
+
+      \      \r
+
+      \    },\r
+
+      \    \"status\": {\r
+
+      \      \"type\": \"string\"\r
+
+      \    }\r
+
+      \  },\r
+
+      \  \"required\": [\r
+
+      \    \"name\",\r
+
+      \    \"gender\",\r
+
+      \    \"email\",\r
+
+      \    \"status\"\r
+
+      \  ]\r
+
+      }\r
+
+      \r
+
+      pm.test(\"Schema is valid (Email format and Enums correct)\", function () {\r
+
+      \    pm.response.to.have.jsonSchema(schema);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Status code for the POST call is 201\",function(){\r
+
+      \    pm.response.to.have.status(201);\r
+
+      })\r
+
+      \r
+
+      let responsebody =pm.response.json();\r
+
+      let user_id=responsebody.id;\r
+
+      console.log(\"USER_ID IS : \"+ user_id);\r
+
+      \r
+
+      pm.collectionVariables.set(\"UserId\",user_id);\r
+
+      \r\n"
+    language: text/javascript
+order: 4000

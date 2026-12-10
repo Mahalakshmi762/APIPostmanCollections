@@ -1,0 +1,22 @@
+$kind: http-request
+url: https://restful-booker.herokuapp.com/booking/1
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+  Cookie: token={{New_TokenID}}
+body:
+  type: json
+  content: |-
+    {
+        "firstname" : "James",
+        "lastname" : "Brown",
+        "totalprice" : 111,
+        "depositpaid" : true,
+        "bookingdates" : {
+            "checkin" : "2018-01-01",
+            "checkout" : "2019-01-01"
+        },
+        "additionalneeds" : "supper"
+    }
+order: 5000

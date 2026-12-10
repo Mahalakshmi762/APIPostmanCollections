@@ -1,0 +1,10 @@
+$kind: http-request
+name: POST 5 - SEARCH / Click
+url: http://localhost:4444/session/{{Session_Id}}/element/{{elementId}}/click
+method: POST
+headers:
+  Content-Type: application/json;charSet=utf-8
+body:
+  type: json
+  content: "{}"
+order: 5000

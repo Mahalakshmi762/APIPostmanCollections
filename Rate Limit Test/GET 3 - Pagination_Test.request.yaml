@@ -1,0 +1,10 @@
+$kind: http-request
+url: https://api.github.com/users/google/repos?per_page=5
+method: GET
+queryParams:
+  per_page: "5"
+scripts:
+  - type: afterResponse
+    code: console.log(pm.response.json().length);
+    language: text/javascript
+order: 3000

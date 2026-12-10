@@ -1,0 +1,45 @@
+$kind: http-request
+url: https://fakestoreapi.com/users
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\": \"revathy@gmail.com\",\r
+
+    \    \"username\": \"revathytest\",\r
+
+    \    \"password\": \"test@123\",\r
+
+    \    \"phone\": \"1-570-236-7033\",\r
+
+    \    \"name\": {\r
+
+    \        \"firstname\": \"Revathy\",\r
+
+    \        \"lastname\": \"Verma\"\r
+
+    \    },\r
+
+    \    \"address\": {\r
+
+    \        \"city\": \"Bangalore\",\r
+
+    \        \"street\": \"new road st\",\r
+
+    \        \"number\": 9090,\r
+
+    \        \"zipcode\": \"12926-3874\",\r
+
+    \        \"geoLocation\": {\r
+
+    \            \"lat\": \"-37.3159\",\r
+
+    \            \"long\": \"81.1496\"\r
+
+    \        }\r
+
+    \    }\r
+
+    }"
+order: 1000

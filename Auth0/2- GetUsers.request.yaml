@@ -1,0 +1,10 @@
+$kind: http-request
+url: https://dev-6unnfjer524jytnn.us.auth0.com/api/v2/users
+method: GET
+headers:
+  authorization: Bearer {{access_token}}
+auth:
+  type: bearer
+  credentials:
+    token: "{{access_token}}"
+order: 2000

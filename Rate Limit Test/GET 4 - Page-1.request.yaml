@@ -1,0 +1,53 @@
+$kind: http-request
+url: https://api.github.com/users/google/repos?per_page=5&page=1
+method: GET
+queryParams:
+  per_page: "5"
+  page: "1"
+scripts:
+  - type: afterResponse
+    code: "console.log(pm.response.json().length);\r
+
+      \r
+
+      pm.test(\"Response code is : 200\",function(){\r
+
+      \    pm.response.to.have.status(200);\r
+
+      })\r
+
+      \r
+
+      pm.test(\"Num of users per page is : 5\",function(){\r
+
+      \    let no_of_users =pm.response.json().length;\r
+
+      \    pm.expect(no_of_users).to.eql(5);\r
+
+      })\r
+
+      \r
+
+      // Get the current IDs from the response\r
+
+      let pageIds = pm.response.json();\r
+
+      let Page_1_IDs=pageIds.map(e =>e.id);\r
+
+      \r
+
+      // Save these IDs to a collection variable so the next request can see them\r
+
+      pm.collectionVariables.set('firstPageIds',JSON.stringify(Page_1_IDs));\r
+
+      pm.test(\"Page 1: IDs saved successfully\", function () {\r
+
+      \    pm.expect(Page_1_IDs.length).to.be.at.least(1);\r
+
+      \    console.log(\"Saved Page 1 IDs: \" + Page_1_IDs);\r
+
+      });\r
+
+      \r\n"
+    language: text/javascript
+order: 4000

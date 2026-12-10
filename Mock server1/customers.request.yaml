@@ -1,0 +1,10 @@
+$kind: http-request
+description: get all customers
+url: "{{url}}/customers"
+method: GET
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/customers.resources/examples
+order: 2000

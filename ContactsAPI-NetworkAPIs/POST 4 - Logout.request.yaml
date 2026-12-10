@@ -1,0 +1,6 @@
+$kind: http-request
+url: https://thinking-tester-contact-list.herokuapp.com/users/logout
+method: POST
+headers:
+  Authorization: Bearer {{LoginTokenID}}
+order: 7000

@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/public/v2/users"
+method: GET
+headers:
+  Authorization: "{{tokenid}}"
+auth:
+  type: noauth
+order: 1000

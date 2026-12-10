@@ -1,0 +1,10 @@
+$kind: http-request
+url: https://postman-echo.com/digest-auth
+method: GET
+auth:
+  type: digest
+  credentials:
+    algorithm: MD5
+    username: postman
+    password: password
+order: 2000

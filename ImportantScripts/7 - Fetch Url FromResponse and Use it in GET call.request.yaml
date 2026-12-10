@@ -1,0 +1,77 @@
+$kind: http-request
+url: http://httpbin.org/post
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"productname\": \"macbookpro\",\r
+
+    \    \"urls\": {\r
+
+    \        \"u1\": \"https://naveenautomationlabs.com/opencart/index.php?route=account/login\",\r
+
+    \        \"u2\": \"https://google.com\",\r
+
+    \        \"u3\": \"https://gorest.co.in/public/v2/users\",\r
+
+    \        \"u4\": \"https://gorest.co.in/public/v2/users\",\r
+
+    \        \"u5\": \"https://gorest.co.in/public/v2/users\",\r
+
+    \        \"u6\": \"https://naveenautomationlabs.com/opencart/index.php?route=account/register\"\r
+
+    \    }\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "let resdata = pm.response.json();\r
+
+      \r
+
+      let UrlData = resdata.json.urls;\r
+
+      \r
+
+      console.log(UrlData);\r
+
+      \r
+
+      Object.keys(UrlData).forEach(e=>{\r
+
+      \    pm.test('check Urls test',function(){\r
+
+      \        pm.sendRequest({\r
+
+      \            'url': UrlData[e],\r
+
+      \            'method':'GET'\r
+
+      \        }, function(error,response){\r
+
+      \r
+
+      \            if(error){\r
+
+      \                console.log(error);\r
+
+      \            }\r
+
+      \            else{\r
+
+      \                console.log(response.code);\r
+
+      \                pm.response.to.have.status(200);\r
+
+      \            }\r
+
+      \        })\r
+
+      \    })\r
+
+      }\r
+
+      )"
+    language: text/javascript
+order: 7000

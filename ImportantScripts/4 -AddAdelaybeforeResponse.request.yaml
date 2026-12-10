@@ -1,0 +1,14 @@
+$kind: http-request
+url: https://gorest.co.in/public/v2/users
+method: GET
+headers:
+  x-MahaTesting: AddedinHeader
+scripts:
+  - type: beforeRequest
+    code: "setTimeout(()=>{\r
+
+      \    console.log(\"Waiting for the response\")\r
+
+      },3000)"
+    language: text/javascript
+order: 4000

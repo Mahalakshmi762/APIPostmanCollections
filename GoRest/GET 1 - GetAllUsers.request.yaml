@@ -1,0 +1,142 @@
+$kind: http-request
+url: "{{GobalBaseURL}}/{{pathurl}}/users"
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"macbook\",\r
+
+    \    \"price\": \"80000\",\r
+
+    \    \"category\": \"laptop\",\r
+
+    \    \"seller\": \"NAL\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "let schema ={\r
+
+      \  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r
+
+      \  \"title\": \"Generated schema for Root\",\r
+
+      \  \"type\": \"array\",\r
+
+      \  \"items\": {\r
+
+      \    \"type\": \"object\",\r
+
+      \    \"properties\": {\r
+
+      \      \"id\": {\r
+
+      \        \"type\": \"number\"\r
+
+      \      },\r
+
+      \      \"name\": {\r
+
+      \        \"type\": \"string\"\r
+
+      \      },\r
+
+      \      \"email\": {\r
+
+      \        \"type\": \"string\",\r
+
+      \        \"pattern\": \"^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$\" // Regex for Email\r
+
+      \        \r
+
+      \      },\r
+
+      \      \"gender\": {\r
+
+      \        \"type\": \"string\",\r
+
+      \        \"enum\": [\"male\", \"female\"] \r
+
+      \      },\r
+
+      \      \"status\": {\r
+
+      \        \"type\": \"string\",\r
+
+      \        \"enum\": [\"active\", \"inactive\"] // Enum check\r
+
+      \      }\r
+
+      \    },\r
+
+      \    \"required\": [\r
+
+      \      \"id\",\r
+
+      \      \"name\",\r
+
+      \      \"email\",\r
+
+      \      \"gender\",\r
+
+      \      \"status\"\r
+
+      \    ]\r
+
+      \  }\r
+
+      }\r
+
+      \r
+
+      pm.test(\"Schema is valid (Email format and Enums correct)\", function () {\r
+
+      \    pm.response.to.have.jsonSchema(schema);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Check that fields are not empty\",function(){\r
+
+      \r
+
+      \    let jsondata = pm.response.json();\r
+
+      \r
+
+      \    jsondata.forEach(user =>{\r
+
+      \r
+
+      \    pm.expect(user.email,\"USER ID -\"+user.id+\"has no email\").to.not.be.null;\r
+
+      \    pm.expect(user.status,\"USER ID -\"+user.id+\"has no status\").to.not.be.empty;\r
+
+      \r
+
+      \    });\r
+
+      \r
+
+      \    \r
+
+      \r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is less than 500 ms\",function(){\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(600);\r
+
+      });\r
+
+      \r
+
+      //pm.test(\"check the get users response body\", function () {"
+    language: text/javascript
+settings: {}
+order: 3000

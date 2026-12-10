@@ -1,0 +1,53 @@
+$kind: http-example
+request:
+  url: "{{url}}/customers"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: |-
+      {
+              "id": 100,
+              "name": "Aaryan Joshi",
+              "email": "aaryan_joshi@ryan-stokes.example",
+              "gender": "female",
+              "status": "inactive"
+      }
+      {
+              "id": 101,
+              "name": "Aaryan Joshi",
+              "email": "aaryan_joshi@ryan-stokes.example",
+              "gender": "female",
+              "status": "inactive"
+      }
+      {
+              "id": 102,
+              "name": "Aaryan Joshi",
+              "email": "aaryan_joshi@ryan-stokes.example",
+              "gender": "female",
+              "status": "inactive"
+      }
+      {
+              "id": 103,
+              "name": "Aaryan Joshi",
+              "email": "aaryan_joshi@ryan-stokes.example",
+              "gender": "female",
+              "status": "inactive"
+      }
+      {
+              "id": 104,
+              "name": "Aaryan Joshi",
+              "email": "aaryan_joshi@ryan-stokes.example",
+              "gender": "female",
+              "status": "inactive"
+      }
+      {
+              "id": 105,
+              "name": "Aaryan Joshi",
+              "email": "aaryan_joshi@ryan-stokes.example",
+              "gender": "female",
+              "status": "inactive"
+      }
+order: 1000

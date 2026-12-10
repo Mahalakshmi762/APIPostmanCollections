@@ -1,0 +1,4 @@
+$kind: http-request
+url: https://gorest.co.in/{{pathurl}}/users
+method: GET
+order: 3000

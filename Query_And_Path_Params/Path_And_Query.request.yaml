@@ -1,0 +1,11 @@
+$kind: http-request
+url: https://gorest.co.in/public/:version/users?page=1&per_page=30&gender=female&status=active
+method: GET
+queryParams:
+  page: "1"
+  per_page: "30"
+  gender: female
+  status: active
+pathVariables:
+  version: v2
+order: 3000

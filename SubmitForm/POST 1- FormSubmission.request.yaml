@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://httpbin.org/post
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: Resume
+      src:
+        - postman-cloud:///1f0f8735-0382-4670-a26b-7791bce55019
+order: 1000

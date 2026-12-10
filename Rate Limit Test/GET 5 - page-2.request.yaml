@@ -1,0 +1,43 @@
+$kind: http-request
+url: https://api.github.com/users/google/repos?per_page=5&page=2
+method: GET
+queryParams:
+  per_page: "5"
+  page: "2"
+scripts:
+  - type: afterResponse
+    code: "// 1. Retrieve the IDs we saved from Page 1\r
+
+      let saved_Ids=JSON.parse(pm.collectionVariables.get('firstPageIds'));\r
+
+      \r
+
+      // 2. Get the IDs from the current Page 2 response\r
+
+      let page2resp = pm.response.json();\r
+
+      let Page_2_Ids = page2resp.map(e1 => e1.id);\r
+
+      \r
+
+      // 3. Comparison Test: Check that no Page 2 ID is found in the Page 1 list\r
+
+      \r
+
+      pm.test(\"Data Integrity: Page 2 should not contain any IDs from Page 1\", function () {\r
+
+      \    Page_2_Ids.forEach(id => {\r
+
+      \        // If an ID from page 2 is found in page 1 list, this will fail\r
+
+      \        pm.expect(saved_Ids).to.not.include(id);\r
+
+      \    });\r
+
+      });\r
+
+      \r
+
+      console.log(\"Page 2 IDs: \" + Page_2_Ids);\r\n"
+    language: text/javascript
+order: 5000

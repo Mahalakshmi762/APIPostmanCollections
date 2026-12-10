@@ -1,0 +1,10 @@
+$kind: http-request
+name: POST 7 - application/X-www-form-urlencoded
+url: httpbin.org/post
+method: POST
+body:
+  type: urlencoded
+  content:
+    name: Tom
+    salary: "120000"
+order: 7000

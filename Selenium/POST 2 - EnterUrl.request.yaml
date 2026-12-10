@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:4444/session/{{Session_Id}}/url
+method: POST
+headers:
+  Content-Type: application/json; charSet=utf-8
+body:
+  type: text
+  content: "{\r
+
+    \    \"url\": \"https://www.google.com\"\r
+
+    }"
+order: 2000

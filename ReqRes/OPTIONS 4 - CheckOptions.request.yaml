@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseURL}}/api/users"
+method: OPTIONS
+order: 4000

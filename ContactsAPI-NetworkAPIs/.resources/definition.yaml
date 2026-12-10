@@ -1,0 +1,94 @@
+$kind: collection
+name: ContactsAPI/NetworkAPIs
+description: ""
+variables:
+  - key: TokenId
+    value: ""
+    disabled: false
+    secret: false
+  - key: USER_ID
+    value: ""
+    disabled: false
+    secret: false
+  - key: LoginTokenID
+    value: ""
+    disabled: false
+    secret: false
+  - key: bearer_token_0rs5
+    secret: true
+    disabled: false
+  - key: bearer_token_15jw
+    secret: true
+    disabled: false
+scripts:
+  - type: http:beforeRequest
+    code: "pm.sendRequest({\r
+
+      \    method:'POST',\r
+
+      \    url : pm.environment.get('baseurl')+'/users/login',\r
+
+      \    header: {\r
+
+      \        'Content-type' :'application/json'\r
+
+      \r
+
+      \    },\r
+
+      \    body :{\r
+
+      \        mode :'raw',\r
+
+      \        raw : JSON.stringify({\r
+
+      \            \"email\": pm.environment.get('email'),\r
+
+      \            \"password\" : pm.environment.get('password')\r
+
+      \r
+
+      \        })\r
+
+      \r
+
+      \    }\r
+
+      }, function(error,response){\r
+
+      \    if(error)\r
+
+      \    {\r
+
+      \        console.log(error);\r
+
+      \    }\r
+
+      \    else{\r
+
+      \        // resposne is in the form of --> JSON string\r
+
+      \        //so Now Converting JSON to JS object\r
+
+      \        let responsebody = response.json();\r
+
+      \        let token = responsebody.token;\r
+
+      \        console.log('Login tokenId is '+token);\r
+
+      \        pm.collectionVariables.set('LoginTokenID',token);\r
+
+      \r
+
+      \    }\r
+
+      \r
+
+      \r
+
+      \r
+
+      \r
+
+      })"
+    language: text/javascript

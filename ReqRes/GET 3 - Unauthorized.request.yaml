@@ -1,0 +1,8 @@
+$kind: http-request
+url: https://reqres.in/api/collections/todos/records
+method: GET
+headers:
+  Authorization: "{{bearer_token_0739}}"
+  Content-Type: application/json
+  x-api-key: "{{x-api-key}}"
+order: 3000

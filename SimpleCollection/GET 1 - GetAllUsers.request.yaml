@@ -1,0 +1,6 @@
+$kind: http-request
+url: https://gorest.co.in/public/v2/users
+method: GET
+headers:
+  Authorization: "{{bearer_token_1br6}}"
+order: 1000

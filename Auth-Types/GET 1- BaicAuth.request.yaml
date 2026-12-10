@@ -1,0 +1,9 @@
+$kind: http-request
+url: https://the-internet.herokuapp.com/basic_auth
+method: GET
+auth:
+  type: basic
+  credentials:
+    username: admin
+    password: admin
+order: 1000

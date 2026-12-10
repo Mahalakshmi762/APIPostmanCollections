@@ -1,0 +1,54 @@
+$kind: http-request
+url: https://api.github.com/users/octocat
+method: GET
+scripts:
+  - type: afterResponse
+    code: "let remaining_limit =Number(pm.response.headers.get('x-ratelimit-remaining'));\r
+
+      \r
+
+      console.log(remaining_limit);\r
+
+      \r
+
+      if(remaining_limit>0)\r
+
+      {\r
+
+      \    pm.test(\"Success case: Status is 200 and we have requests left \",function(){\r
+
+      \            // If we still have a budget, we expect a 200 OK\r
+
+      \        pm.response.to.have.status(200);\r
+
+      \        pm.expect(remaining_limit).to.be.at.least(0);\r
+
+      \    })\r
+
+      }\r
+
+      else {\r
+
+      \    // If the budget is 0, we expect a 403 Forbidden (Rate Limit Error)\r
+
+      \    pm.test(\"Rate Limit Case: Status is 403 because limit is 0\", function () {\r
+
+      \        pm.response.to.have.status(403);\r
+
+      \        \r
+
+      \        // Also verify the error message in the body\r
+
+      \        var jsonData = pm.response.json();\r
+
+      \        pm.expect(jsonData.message).to.include(\"API rate limit exceeded\");\r
+
+      \    });\r
+
+      }\r
+
+      \r
+
+      \r\n"
+    language: text/javascript
+order: 1000

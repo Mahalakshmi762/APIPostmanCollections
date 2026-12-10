@@ -1,0 +1,14 @@
+$kind: http-request
+name: POST 2 - application/json
+url: httpbin.org/post
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Tom\",\r
+
+    \    \"age\": 30\r
+
+    }"
+order: 2000

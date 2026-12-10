@@ -1,0 +1,18 @@
+$kind: http-request
+url: https://gorest.co.in/public/v2/users
+method: GET
+headers:
+  Authorization: "{{bearer_token_0kpf}}"
+scripts:
+  - type: beforeRequest
+    code: "pm.request.headers.upsert({\r
+
+      \    key: 'Authorization',\r
+
+      \    value: 'Bearer ' + pm.environment.get('tokenid')\r
+
+      \r
+
+      })"
+    language: text/javascript
+order: 3000

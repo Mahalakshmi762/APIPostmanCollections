@@ -1,0 +1,10 @@
+$kind: http-request
+description: get a fake user
+url: "{{url}}/users"
+method: GET
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/users.resources/examples
+order: 1000

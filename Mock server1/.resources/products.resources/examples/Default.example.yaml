@@ -1,0 +1,27 @@
+$kind: http-example
+request:
+  url: "{{url}}/products"
+  method: POST
+  body:
+    type: text
+    content: |-
+      {
+          "name": "macbook",
+          "price": "80000",
+          "category": "laptop",
+          "seller": "NAL"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  body:
+    type: text
+    content: |-
+      {
+          "_id": 1,
+          "name": "macbook",
+          "price": "80000",
+          "category": "laptop",
+          "seller": "NAL"
+      }
+order: 1000

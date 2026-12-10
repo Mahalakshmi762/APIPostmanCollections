@@ -1,0 +1,37 @@
+$kind: http-request
+url: https://thinking-tester-contact-list.herokuapp.com/users/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\": \"geetham@gmail.com\",\r
+
+    \    \"password\": \"Mah@7989604194\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code for the POST call is 201\",function(){\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });\r
+
+      \r
+
+      let responsebody =pm.response.json();\r
+
+      \r
+
+      let token_id=responsebody.token;\r
+
+      console.log(\"Token id generated at login is :\"+token_id);\r
+
+      pm.collectionVariables.set(\"TokenId\",token_id);\r
+
+      \r
+
+      \r\n"
+    language: text/javascript
+order: 3000

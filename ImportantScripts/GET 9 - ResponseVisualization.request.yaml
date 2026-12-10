@@ -1,0 +1,76 @@
+$kind: http-request
+url: https://gorest.co.in/public/v2/users
+method: GET
+scripts:
+  - type: afterResponse
+    code: "var template = `\r
+
+      <style type=\"text/css\">\r
+
+      \    .tftable {font-size:14px;color:#333333;width:100%;border-width: 1px;border-color: #87ceeb;border-collapse: collapse;}\r
+
+      \    .tftable th {font-size:18px;background-color:#87ceeb;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;text-align:left;}\r
+
+      \    .tftable tr {background-color:#ffffff;}\r
+
+      \    .tftable td {font-size:14px;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;}\r
+
+      \    .tftable tr:hover {background-color:#e0ffff;}\r
+
+      </style>\r
+
+      \r
+
+      <table class=\"tftable\" border=\"1\">\r
+
+      \    <tr>\r
+
+      \        <th>ID</th>\r
+
+      \        <th>Name</th>\r
+
+      \        <th>Email</th>\r
+
+      \        <th>Gender</th>\r
+
+      \        <th>Status</th>\r
+
+      \    </tr>\r
+
+      \    {{#each response}}\r
+
+      \    <tr>\r
+
+      \        <td>{{id}}</td>\r
+
+      \        <td>{{name}}</td>\r
+
+      \        <td>{{email}}</td>\r
+
+      \        <td>{{gender}}</td>\r
+
+      \        <td>{{status}}</td>\r
+
+      \    </tr>\r
+
+      \    {{/each}}\r
+
+      </table>\r
+
+      `;\r
+
+      \r
+
+      function constructVisualizerPayload() {\r
+
+      \    var res = pm.response.json();\r
+
+      \    return { response: res };\r
+
+      }\r
+
+      \r
+
+      pm.visualizer.set(template, constructVisualizerPayload());"
+    language: text/javascript
+order: 9000

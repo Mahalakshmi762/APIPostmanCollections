@@ -1,0 +1,47 @@
+$kind: http-request
+url: "{{baseUrl}}/public/v2/users/{{SingleUser}}"
+method: PUT
+headers:
+  Authorization: Bearer {{tokenid}}
+body:
+  type: json
+  content: "{\r\n    \"status\":\"inactive\"\r\n}"
+scripts:
+  - type: beforeRequest
+    code: "//get the local Variable UserID\r
+
+      \r
+
+      let userID = pm.variables.get('UserID');\r
+
+      console.log('User array in Put Call is '+userID);\r
+
+      \r
+
+      console.log(userID.length);\r
+
+      \r
+
+      pm.variables.set('SingleUser',userID.shift()); //If u stop Writing the code till here then it will stop updating just for one user\r
+
+      \r
+
+      if(Array.isArray(userID) && userID.length > 0)\r
+
+      {\r
+
+      \    //call the put api - PUT 2- UpdateAllUsers\r
+
+      \r
+
+      \    pm.execution.setNextRequest(\"PUT 2- UpdateAllUsers\"); //This will call the next request in the sequence\r
+
+      }\r
+
+      else{\r
+
+      \    console.log('All Users are Updated -so No more users to update'); //This will be logged in the console if there are no more users to update\r
+
+      }"
+    language: text/javascript
+order: 2000

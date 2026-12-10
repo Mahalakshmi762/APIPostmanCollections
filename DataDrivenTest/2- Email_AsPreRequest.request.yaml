@@ -1,0 +1,90 @@
+$kind: http-request
+url: "{{baseUrl}}/public/v2/users"
+method: POST
+headers:
+  Authorization: Bearer {{tokenid}}
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"{{name}}\",\r
+
+    \    \"gender\": \"{{gender}}\",\r
+
+    \    \"email\": \"{{generatedEmail}}\",\r
+
+    \    \"status\": \"{{status}}\"\r
+
+    }"
+scripts:
+  - type: beforeRequest
+    code: "// Generate the random part using Postman's library\r
+
+      const randomEmail = pm.variables.replaceIn('{{$randomEmail}}');\r
+
+      \r
+
+      // Construct your full email string\r
+
+      const finalEmail = \"apiautomation_\" + randomEmail;\r
+
+      \r
+
+      // Save it to a variable so it stays \"static\" for this specific request\r
+
+      pm.variables.set(\"generatedEmail\", finalEmail);"
+    language: text/javascript
+  - type: afterResponse
+    code: "//you no longer need to parse the raw body to find the email. You can simply pull it from the variable:\r
+
+      \r
+
+      pm.test('check the response data',function(){\r
+
+      \r
+
+      \    let jsonresponseData = pm.response.json();\r
+
+      \r
+
+      \    pm.expect(jsonresponseData.name).to.eql(pm.iterationData.get('name'));\r
+
+      \    pm.expect(jsonresponseData.gender).to.eql(pm.iterationData.get('gender'));\r
+
+      \    pm.expect(jsonresponseData.status).to.eql(pm.iterationData.get('status'));\r
+
+      \r
+
+      \    let user_id=jsonresponseData.id;\r
+
+      \    console.log('User_id is -',user_id);\r
+
+      \r
+
+      \    //Email Validation\r
+
+      \    let actualEmail = jsonresponseData.email;\r
+
+      \    console.log('actualEmail is -',actualEmail);\r
+
+      \r
+
+      \   \r
+
+      \    let ExpectedUserEmail = pm.variables.get(\"generatedEmail\");\r
+
+      \r
+
+      \    console.log('ExpectedUserEmail is -',ExpectedUserEmail);\r
+
+      \r
+
+      \    pm.expect(actualEmail).to.be.eql(ExpectedUserEmail);\r
+
+      \r
+
+      \r
+
+      })\r\n"
+    language: text/javascript
+order: 2000

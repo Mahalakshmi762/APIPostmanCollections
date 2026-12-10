@@ -1,0 +1,103 @@
+$kind: http-request
+url: http://httpbin.org/post
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"companyId\": 10101,\r
+
+    \  \"regionId\": 36554,\r
+
+    \  \"filters\": [\r
+
+    \    {\r
+
+    \      \"id\": 101,\r
+
+    \      \"name\": \"VENDOR\",\r
+
+    \      \"isAllowed\": false\r
+
+    \    },\r
+
+    \    {\r
+
+    \      \"id\": 102,\r
+
+    \      \"name\": \"COUNTRY\",\r
+
+    \      \"isAllowed\": true\r
+
+    \    },\r
+
+    \    {\r
+
+    \      \"id\": 103,\r
+
+    \      \"name\": \"MANUFACTURER\",\r
+
+    \      \"isAllowed\": false\r
+
+    \    }\r
+
+    \  ]\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "let resdata = pm.response.json();\r
+
+      console.log(resdata.json.companyId)\r
+
+      \r
+
+      let filtersData = resdata.json.filters\r
+
+      console.log('filtersData ',filtersData)\r
+
+      \r
+
+      let countrydata = filtersData.find(e=> e.name ==='COUNTRY')\r
+
+      let Vendordata = filtersData.find(e=> e.name ==='VENDOR')\r
+
+      let manufdata = filtersData.find(e=> e.name ==='MANUFACTURER')\r
+
+      \r
+
+      console.log(countrydata);\r
+
+      console.log(Vendordata);\r
+
+      console.log(manufdata);\r
+
+      \r
+
+      pm.test('check the country data ',function(){\r
+
+      \r
+
+      \    pm.expect(countrydata).to.be.exist;\r
+
+      \    pm.expect(countrydata.isAllowed).to.be.true;\r
+
+      \    pm.expect(countrydata.id).to.be.eql(102);\r
+
+      \    pm.expect(countrydata.name).to.be.eql('COUNTRY');\r
+
+      \r
+
+      })\r
+
+      \r
+
+      \r
+
+      \r
+
+      \r
+
+      \r\n"
+    language: text/javascript
+order: 10000

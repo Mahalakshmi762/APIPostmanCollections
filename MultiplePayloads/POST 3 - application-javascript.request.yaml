@@ -1,0 +1,20 @@
+$kind: http-request
+name: POST 3 - application/javascript
+url: httpbin.org/post
+method: POST
+body:
+  type: javascript
+  content: "let name='naveen';\r
+
+    \r
+
+    function testing()\r
+
+    {\r
+
+    \    console.log('hello');\r
+
+    }\r
+
+    \   "
+order: 3000

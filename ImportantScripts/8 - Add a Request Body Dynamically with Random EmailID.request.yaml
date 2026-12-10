@@ -1,0 +1,69 @@
+$kind: http-request
+url: https://gorest.co.in/public/v2/users
+method: POST
+headers:
+  - key: x-MahaTesting
+    value: AddedinHeader
+    disabled: true
+  - key: Authorization
+    value: Bearer {{tokenid}}
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Api User\",\r
+
+    \    \"gender\": \"male\",\r
+
+    \    \"status\": \"active\"\r
+
+    }"
+scripts:
+  - type: beforeRequest
+    code: "function getRandomString()\r
+
+      {\r
+
+      \  return Math.random().toString(36).substring(2);\r
+
+      }\r
+
+      \r
+
+      let emailid = \"apiautomation2025\"+getRandomString()+\"@nal.com\";\r
+
+      console.log(emailid);\r
+
+      \r
+
+      let rawbody = pm.request.body.raw;\r
+
+      console.log('Before adding email'+rawbody);\r
+
+      \r
+
+      //JSON to JS Object\r
+
+      let requestBody = JSON.parse(rawbody);\r
+
+      requestBody.email=emailid;\r
+
+      console.log('After  adding the email'+JSON.stringify(requestBody));\r
+
+      \r
+
+      pm.request.body.raw=requestBody;\r
+
+      \r
+
+      \r
+
+      \r
+
+      \r
+
+      \r
+
+      \r\n"
+    language: text/javascript
+order: 8000

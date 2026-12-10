@@ -1,0 +1,75 @@
+$kind: http-request
+url: "{{baseUrl}}/public/v2/users"
+method: POST
+headers:
+  Authorization: Bearer {{tokenid}}
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"{{name}}\",\r
+
+    \    \"gender\": \"{{gender}}\",\r
+
+    \    \"email\" : \"apiautomation_{{$randomEmail}}\",\r
+
+    \    \"status\": \"{{status}}\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test('check the response data',function(){\r
+
+      \r
+
+      \    let jsonresponseData = pm.response.json();\r
+
+      \r
+
+      \    pm.expect(jsonresponseData.name).to.eql(pm.iterationData.get('name'));\r
+
+      \    pm.expect(jsonresponseData.gender).to.eql(pm.iterationData.get('gender'));\r
+
+      \    pm.expect(jsonresponseData.status).to.eql(pm.iterationData.get('status'));\r
+
+      \r
+
+      \    let user_id=jsonresponseData.id;\r
+
+      \    console.log('User_id is -',user_id);\r
+
+      \r
+
+      \    //Email Validation\r
+
+      \    let actualEmail = jsonresponseData.email;\r
+
+      \    console.log('actualEmail is -',actualEmail);\r
+
+      \r
+
+      \    let requestbody = pm.request.body.raw; //json string\r
+
+      \    //json to js object using parse\r
+
+      \r
+
+      \    let user = JSON.parse(requestbody);\r
+
+      \    let ExpectedUserEmail = user.email;\r
+
+      \r
+
+      \    console.log('ExpectedUserEmail is -',ExpectedUserEmail);\r
+
+      \r
+
+      \    pm.expect(actualEmail).to.be.eql(ExpectedUserEmail);\r
+
+      \r
+
+      \r
+
+      })\r\n"
+    language: text/javascript
+order: 1000

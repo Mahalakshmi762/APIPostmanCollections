@@ -1,0 +1,6 @@
+$kind: http-request
+url: https://thinking-tester-contact-list.herokuapp.com/contacts
+method: HEAD
+headers:
+  Authorization: "{{bearer_token_15jw}}"
+order: 9000

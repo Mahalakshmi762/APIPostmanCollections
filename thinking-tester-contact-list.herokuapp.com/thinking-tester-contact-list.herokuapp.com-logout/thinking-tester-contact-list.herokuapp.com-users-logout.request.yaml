@@ -1,0 +1,22 @@
+$kind: http-request
+name: thinking-tester-contact-list.herokuapp.com/users/logout
+url: "{{baseURL1}}/users/logout"
+method: POST
+headers:
+  Accept: "*/*"
+  Accept-Encoding: gzip, deflate, br, zstd
+  Accept-Language: en-US,en;q=0.9
+  Connection: keep-alive
+  Content-Length: "0"
+  Host: thinking-tester-contact-list.herokuapp.com
+  Origin: https://thinking-tester-contact-list.herokuapp.com
+  Referer: https://thinking-tester-contact-list.herokuapp.com/logout
+  Sec-Fetch-Dest: empty
+  Sec-Fetch-Mode: cors
+  Sec-Fetch-Site: same-origin
+  User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36
+  sec-ch-ua: '"Google Chrome";v="143", "Chromium";v="143", "Not A(Brand";v="24"'
+  sec-ch-ua-mobile: ?0
+  sec-ch-ua-platform: '"Windows"'
+examples: ./.resources/thinking-tester-contact-list.herokuapp.com-users-logout.resources/examples
+order: 1000

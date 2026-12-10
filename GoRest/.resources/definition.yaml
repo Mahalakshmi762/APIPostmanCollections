@@ -1,0 +1,7 @@
+$kind: collection
+description: ""
+variables:
+  baseURL: https://gorest.co.in
+  tokenID: b4f22d8fdc19bd5a2b2bccfcd5baa38a23fdc16039b32e65ffc9babe44c65544
+  pathurl: public/v2
+  UserId: "8412959"

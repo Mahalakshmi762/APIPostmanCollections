@@ -1,0 +1,7 @@
+$kind: http-request
+url: https://postman-echo.com/post
+method: POST
+body:
+  type: file
+  content: {}
+order: 8000

@@ -1,0 +1,76 @@
+$kind: collection
+description: ""
+scripts:
+  - type: http:beforeRequest
+    code: "if(pm.info.requestName==='PUT 5 - UpdateABooking'||pm.info.requestName==='Delete 6 - DeleteABooking')\r
+
+      {\r
+
+      \   // if(pm.request.method ==='PUT' ||pm.request.method==='DELETE')\r
+
+      \   // u can use above if Condition also\r
+
+      \  pm.sendRequest({\r
+
+      \    method : 'POST',\r
+
+      \    url: pm.environment.get('BaseUrl')+'/auth',\r
+
+      \    header:{\r
+
+      \        'Content-type' :'application/json'\r
+
+      \    },\r
+
+      \    body : {\r
+
+      \        mode:'raw',\r
+
+      \        raw : JSON.stringify({\r
+
+      \            'username' : pm.environment.get('username'),\r
+
+      \            'password' : pm.environment.get('password')\r
+
+      \r
+
+      \        })\r
+
+      \    }\r
+
+      \r
+
+      \r
+
+      \  },function(error,response){\r
+
+      \    if(error)\r
+
+      \    {\r
+
+      \        console.log(error);\r
+
+      \    }\r
+
+      \    else{\r
+
+      \        // resposne is in the form of --> JSON string\r
+
+      \        //so Now Converting JSON to JS object\r
+
+      \        let responsebody =JSON.parse(response.text());\r
+
+      \        let token = responsebody.token;\r
+
+      \        console.log('new tokenId is '+token);\r
+
+      \        pm.variables.set('New_TokenID',token);\r
+
+      \r
+
+      \    }\r
+
+      \ })\r
+
+      }"
+    language: text/javascript

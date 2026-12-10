@@ -1,0 +1,38 @@
+$kind: http-request
+url: http://localhost:4444/session
+method: POST
+headers:
+  Content-Type: application/json; charSet=utf-8
+body:
+  type: json
+  content: "{\r
+
+    \    \"capabilities\": {\r
+
+    \        \"alwaysMatch\": {\r
+
+    \            \"browserName\": \"chrome\"\r
+
+    \        }\r
+
+    \    }\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "let responsebody =pm.response.json();\r
+
+      let SessionToken =responsebody.value.sessionId;\r
+
+      \r
+
+      console.log(\"Session ID generated is :\"+ SessionToken);\r
+
+      \r
+
+      pm.collectionVariables.set(\"Session_Id\", SessionToken);\r\n"
+    language: text/javascript
+settings:
+  disabledSystemHeaders:
+    - content-type
+order: 1000

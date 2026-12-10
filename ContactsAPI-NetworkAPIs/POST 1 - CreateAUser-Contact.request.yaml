@@ -1,0 +1,36 @@
+$kind: http-request
+name: POST 1 - CreateAUser/Contact
+url: https://thinking-tester-contact-list.herokuapp.com/contacts
+method: POST
+headers:
+  Authorization: Bearer {{LoginTokenID}}
+body:
+  type: json
+  content: "{\r
+
+    \    \"firstName\": \"Mahima\",\r
+
+    \    \"lastName\": \"M\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code for the POST call is 201\",function(){\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });\r
+
+      \r
+
+      let responsebody =pm.response.json();\r
+
+      \r
+
+      let user_id=responsebody._id;\r
+
+      console.log(\"User id generated at login is :\"+user_id);\r
+
+      pm.collectionVariables.set(\"USER_ID\",user_id);"
+    language: text/javascript
+order: 4000

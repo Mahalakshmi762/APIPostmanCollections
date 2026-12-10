@@ -1,0 +1,8 @@
+$kind: http-request
+name: POST 1 - Text/plain
+url: httpbin.org/post
+method: POST
+body:
+  type: text
+  content: hi this is maha
+order: 1000

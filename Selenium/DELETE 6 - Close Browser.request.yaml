@@ -1,0 +1,9 @@
+$kind: http-request
+url: http://localhost:4444/session/{{Session_Id}}
+method: DELETE
+headers:
+  Content-Type: application/json;charSet=utf-8
+body:
+  type: json
+  content: ""
+order: 6000

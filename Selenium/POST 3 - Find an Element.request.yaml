@@ -1,0 +1,38 @@
+$kind: http-request
+url: http://localhost:4444/session/{{Session_Id}}/element
+method: POST
+headers:
+  Content-Type: application/json ; charSet=utf-8
+body:
+  type: json
+  content: "{\r
+
+    \    \"using\": \"css selector\",\r
+
+    \    \"value\": \"textarea[name='q']\" \r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "let responseBody = pm.response.json();\r
+
+      \r
+
+      let elementKey = Object.keys(responseBody.value)[0];\r
+
+      \r
+
+      let elementId = responseBody.value[elementKey];\r
+
+      \r
+
+      pm.collectionVariables.set(\"elementId\",elementId);\r
+
+      \r
+
+      console.log(\"Element ID generated is :\"+elementId);"
+    language: text/javascript
+settings:
+  disabledSystemHeaders:
+    - content-type
+order: 3000

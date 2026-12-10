@@ -1,0 +1,18 @@
+$kind: http-request
+name: POST 4 - text/html
+url: httpbin.org/post
+method: POST
+body:
+  type: html
+  content: "<html>\r
+
+    <body>\r
+
+    \    <h1> My First Heading </h1>\r
+
+    \    <p> My first paragraph</p>\r
+
+    </body>\r
+
+    </html>    "
+order: 4000

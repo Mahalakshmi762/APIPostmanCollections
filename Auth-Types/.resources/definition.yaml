@@ -1,0 +1,5 @@
+$kind: collection
+description: ""
+variables:
+  google_api_key_06gi: ""
+  gemini_retry_count: ""

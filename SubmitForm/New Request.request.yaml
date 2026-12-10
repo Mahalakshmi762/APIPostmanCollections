@@ -1,0 +1,4 @@
+$kind: http-request
+url: curl --location 'http://httpbin.org/post'  --form 'file=@"C:/Users/marri/OneDrive/Documents/Resume.docx" '
+method: POST
+order: 2000

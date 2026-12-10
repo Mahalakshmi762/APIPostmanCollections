@@ -1,0 +1,13 @@
+$kind: http-request
+name: http://httpbin.org/post
+description: "Generated from cURL: curl --location 'http://httpbin.org/post' --form 'file=@\"C:\\Users\\marri\\OneDrive\\Documents\\Resume.docx\"'"
+url: http://httpbin.org/post
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src:
+        - C:\Users\marri\OneDrive\Documents\Resume.docx
+order: 3000

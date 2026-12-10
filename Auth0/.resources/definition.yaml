@@ -1,0 +1,14 @@
+$kind: collection
+description: ""
+variables:
+  - key: json_web_token_0fr0
+    value: ""
+    disabled: false
+    secret: false
+  - key: bearer_token_0q7x
+    value: ""
+    disabled: false
+    secret: false
+  - key: auth_secret_0l3g
+    secret: true
+    disabled: false

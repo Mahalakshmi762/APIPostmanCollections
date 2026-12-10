@@ -1,0 +1,47 @@
+$kind: http-request
+url: https://dev-6unnfjer524jytnn.us.auth0.com/oauth/token
+method: POST
+headers:
+  content-type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "client_id":"SXtulYRFMXncFfQv9GYZk2OyhUggCTK9",
+        "client_secret":"8oqzbnILEbwGMuJwgFNfMhVp9S_PQn352_1drHVbaIwNzp2uKq5HQsN851RyRgEb",
+        "audience":"https://dev-6unnfjer524jytnn.us.auth0.com/api/v2/",
+        "grant_type":"client_credentials",
+        "scope":"read:users read:user_idp_tokens"
+    }
+scripts:
+  - type: afterResponse
+    code: |
+      let response = pm.response.json(); // Parse the response body as JSON
+
+      // Save the access token to an environment variable
+      pm.environment.set("access_token", response.access_token);
+
+      //save token_type and expires_in, useful for validations
+      pm.environment.set("token_type", response.token_type);
+
+      pm.environment.set("expires_in", response.expires_in);
+
+      console.log("Access token is :", response.access_token);
+
+      // New tests
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Content-Type is application/json", function () {
+          pm.response.to.have.header("Content-Type");
+          pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json");
+      });
+
+      pm.test("Response has required fields", function () {
+          pm.expect(response).to.have.property("access_token");
+          pm.expect(response).to.have.property("expires_in");
+          pm.expect(response).to.have.property("token_type");
+      });
+    language: text/javascript
+order: 1000

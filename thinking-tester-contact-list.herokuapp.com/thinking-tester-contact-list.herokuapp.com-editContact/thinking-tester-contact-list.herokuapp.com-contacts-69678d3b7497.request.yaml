@@ -1,0 +1,21 @@
+$kind: http-request
+name: thinking-tester-contact-list.herokuapp.com/contacts/69678d3b7497760015845931
+url: "{{baseURL1}}/contacts/69678d3b7497760015845931"
+method: GET
+headers:
+  Accept: "*/*"
+  Accept-Encoding: gzip, deflate, br, zstd
+  Accept-Language: en-US,en;q=0.9
+  Connection: keep-alive
+  Host: thinking-tester-contact-list.herokuapp.com
+  If-None-Match: W/"70-QD403JAcmYy8JkNNpmyrWadltbA"
+  Referer: https://thinking-tester-contact-list.herokuapp.com/editContact
+  Sec-Fetch-Dest: empty
+  Sec-Fetch-Mode: cors
+  Sec-Fetch-Site: same-origin
+  User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36
+  sec-ch-ua: '"Google Chrome";v="143", "Chromium";v="143", "Not A(Brand";v="24"'
+  sec-ch-ua-mobile: ?0
+  sec-ch-ua-platform: '"Windows"'
+examples: ./.resources/thinking-tester-contact-list.herokuapp.com-contacts-69678d3b7497.resources/examples
+order: 1000

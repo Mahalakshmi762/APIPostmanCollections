@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://httpbin.org/post
+method: POST
+body:
+  type: json
+  content: "{{requestJson}}"
+scripts:
+  - type: beforeRequest
+    code: pm.environment.set('requestJson',JSON.stringify(pm.iterationData.toObject()));
+    language: text/javascript
+order: 6000

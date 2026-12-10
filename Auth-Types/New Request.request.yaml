@@ -1,0 +1,7 @@
+$kind: http-request
+url: https://generativelanguage.googleapis.com/v1beta/models
+method: GET
+headers:
+  X-goog-api-key: {{GEMINI_API_KEY}}
+  Content-Type: application/json
+order: 5000

@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:4444/session/{{Session_Id}}/element/{{elementId}}/value
+method: POST
+headers:
+  Content-Type: application/json;charSet=utf-8
+body:
+  type: json
+  content: "{\r
+
+    \    \"text\": \"Postman API Automation\"\r
+
+    }"
+order: 4000

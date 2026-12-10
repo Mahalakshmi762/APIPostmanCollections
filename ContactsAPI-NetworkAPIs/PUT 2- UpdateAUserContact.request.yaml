@@ -1,0 +1,27 @@
+$kind: http-request
+url: https://thinking-tester-contact-list.herokuapp.com/contacts/{{USER_ID}}
+method: PUT
+headers:
+  Authorization: Bearer {{LoginTokenID}}
+body:
+  type: json
+  content: "{\r
+
+    \    \"firstName\": \"Mahima\",\r
+
+    \    \"lastName\": \"M\",\r
+
+    \    \"phone\": \"8967564123\",\r
+
+    \    \"city\": \"tirupathi\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code for the PUT call is 200\",function(){\r
+
+      \    pm.response.to.have.status(200);\r
+
+      })"
+    language: text/javascript
+order: 5000

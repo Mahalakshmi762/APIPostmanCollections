@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/{{pathurl}}/users/{{UserId}}"
+method: DELETE
+headers:
+  Authorization: Bearer {{tokenID}}
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code for the PUT call is 204\",function(){\r
+
+      \    pm.response.to.have.status(204);\r
+
+      })"
+    language: text/javascript
+order: 7000
